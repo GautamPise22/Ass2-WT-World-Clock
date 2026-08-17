@@ -1,0 +1,220 @@
+.analog-container {
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap: 4px;
+
+}
+
+
+
+.clock-face {
+
+    width:280px;
+    height:280px;
+
+    border-radius:50%;
+
+    border:10px solid var(--brand-600, #4f46e5);
+
+    background:
+    radial-gradient(circle at 35% 30%, #ffffff, #eef1fb 70%);
+
+    position:relative;
+
+    box-shadow:
+        0 0 0 4px rgba(79, 70, 229, 0.12),
+        0 20px 45px -15px rgba(79, 70, 229, 0.45),
+        inset 0 0 25px rgba(79, 70, 229, 0.08);
+
+}
+
+
+
+/* Ticks */
+
+.tick {
+
+    position:absolute;
+    top:0;
+    left:50%;
+    width:2px;
+    height:140px;
+
+    margin-left:-1px;
+
+    transform-origin:50% 140px;
+
+    pointer-events:none;
+
+}
+
+.tick::before {
+
+    content:"";
+    display:block;
+    width:100%;
+    height:8px;
+    background:#c7cbe8;
+    border-radius:2px;
+
+}
+
+.tick-major::before {
+
+    width:3px;
+    height:14px;
+    margin-left:-0.5px;
+    background: var(--brand-600, #4f46e5);
+
+}
+
+
+
+.number {
+
+    position:absolute;
+
+    transform:translate(-50%,-50%);
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:#1e1b4b;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+
+.hand {
+
+    position:absolute;
+
+    left:50%;
+    bottom:50%;
+
+    transform-origin:
+    bottom center;
+
+    border-radius:10px;
+
+    will-change: transform;
+
+}
+
+
+
+.hour-hand {
+
+    width:8px;
+    height:66px;
+
+    background:#1e1b4b;
+
+    border-radius: 6px;
+
+}
+
+
+
+.minute-hand {
+
+    width:5px;
+    height:92px;
+
+    background: var(--brand-600, #4f46e5);
+
+    border-radius: 6px;
+
+}
+
+
+
+.second-hand {
+
+    width:2px;
+    height:112px;
+
+    background: #f43f5e;
+
+}
+
+
+
+.center-dot {
+
+    position:absolute;
+
+    width:16px;
+    height:16px;
+
+    background:#f43f5e;
+
+    border:3px solid #ffffff;
+
+    border-radius:50%;
+
+    top:50%;
+    left:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    box-shadow: 0 0 0 2px #f43f5e;
+
+    z-index: 2;
+
+}
+
+
+
+.clock-title {
+
+    margin-top:14px;
+
+    font-weight:700;
+    letter-spacing: 0.02em;
+
+}
+
+.clock-zone-label {
+
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--brand-600, #4f46e5);
+
+}
+
+.clock-zone-label .zone-code {
+
+    font-weight: 500;
+    color: #6b7280;
+
+}
+
+.dark-theme .clock-zone-label .zone-code {
+    color: #9ca3af;
+}
+
+.dark-theme .number {
+    color: #e5e7ff;
+}
+
+.dark-theme .clock-face {
+    background: radial-gradient(circle at 35% 30%, #23233a, #17172a 70%);
+}
+
+@media (max-width: 576px) {
+
+    .clock-face {
+        width: 230px;
+        height: 230px;
+    }
+
+}
